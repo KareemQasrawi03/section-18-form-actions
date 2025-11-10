@@ -1,7 +1,13 @@
-import { isEmail, isEqualToOtherValue, isNotEmpty } from "../util/validation";
+import { useActionState } from "react";
+import {
+  hasMinLength,
+  isEmail,
+  isEqualToOtherValue,
+  isNotEmpty,
+} from "../util/validation";
 
 export default function Signup() {
-  function signupAction(formData) {
+  function signupAction(prevFormState, formData) {
     //same the event.get("email") or event.target.value
     const email = formData.get("email");
     const password = formData.get("password");
@@ -39,10 +45,12 @@ export default function Signup() {
       return { error };
     }
 
-    return {error:null}
+    return { error: null };
   }
+
+  const [formState, formAction] = useActionState(signupAction, { error: null });
   return (
-    <form action={signupAction}>
+    <form action={formAction}>
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
@@ -126,6 +134,14 @@ export default function Signup() {
           agree to the terms and conditions
         </label>
       </div>
+
+      {formState.error && (
+        <ul className="error">
+          {formState.error.map((error) => (
+            <li key={error}>{error}</li>
+          ))}
+        </ul>
+      )}
 
       <p className="form-actions">
         <button type="reset" className="button button-flat">
