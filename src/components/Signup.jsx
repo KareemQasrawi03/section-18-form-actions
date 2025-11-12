@@ -5,8 +5,6 @@ import {
   isEqualToOtherValue,
   isNotEmpty,
 } from "../util/validation";
-
-export default function Signup() {
   function signupAction(prevFormState, formData) {
     //same the event.get("email") or event.target.value
     const email = formData.get("email");
@@ -42,11 +40,26 @@ export default function Signup() {
     }
 
     if (error.length > 0) {
-      return { error,enteredValues: { email , password ,confirmPassword ,firstName ,lastName , role ,acquisitionChannel ,terms} }
+      return {
+        error,
+        enteredValues: {
+          email,
+          password,
+          confirmPassword,
+          firstName,
+          lastName,
+          role,
+          acquisitionChannel,
+          terms,
+        },
+      };
     }
 
     return { error: null };
   }
+
+export default function Signup() {
+
 
   const [formState, formAction] = useActionState(signupAction, { error: null });
   return (
